@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ChronoVault — Historic World Events</title>
+<style>
+  :root {
+    --bg-navy: #0e1626;
+    --bg-navy-deep: #080d18;
+    --card-slate: #172236;
+    --card-slate-2: #1e2c45;
+    --gold: #f5b83d;
+    --gold-bright: #ffd369;
+    --gold-dark: #c98614;
+    --text-main: #f8fafc;
+    --text-muted: #9fb0c9;
+    --border-subtle: rgba(255, 255, 255, 0.11);
+    --radius: 16px;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+
+    --common-bg: rgba(100, 116, 139, 0.25);
+    --common-border: rgba(148, 163, 184, 0.65);
+    --common-text: #e2e8f0;
+
+    --uncommon-bg: rgba(16, 185, 129, 0.2);
+    --uncommon-border: rgba(52, 211, 153, 0.65);
+    --uncommon-text: #6ee7b7;
+
+    --rare-bg: rgba(37, 99, 235, 0.25);
+    --rare-border: rgba(96, 165, 250, 0.65);
+    --rare-text: #93c5fd;
+
+    --epic-bg: rgba(124, 58, 237, 0.25);
+    --epic-border: rgba(192, 132, 252, 0.65);
+    --epic-text: #d8b4fe;
+
+    --legendary-bg: rgba(217, 119, 6, 0.24);
+    --legendary-border: rgba(251, 191, 36, 0.7);
+    --legendary-text: #fcd34d;
+
+    --mythic-bg: rgba(225, 29, 72, 0.25);
+    --mythic-border: rgba(251, 113, 133, 0.7);
+    --mythic-text: #fda4af;
+
+    --exotic-bg: rgba(0, 168, 255, 0.24);
+    --exotic-border: rgba(0, 212, 255, 0.85);
+    --exotic-text: #38e8ff;
+
+    --divine-bg: rgba(255, 77, 166, 0.25);
+    --divine-border: rgba(255, 110, 199, 0.9);
+    --divine-text: #ff9de2;
+
+    --felt-light: #1e6c45;
+    --felt-mid: #155233;
+    --felt-dark: #0c331f;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background: radial-gradient(circle at 50% 0%, #19263e 0%, var(--bg-navy) 55%, var(--bg-navy-deep) 100%);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .app-container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px 14px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Header Card */
+  .header-card {
+    background: linear-gradient(180deg, rgba(24, 35, 56, 0.95) 0%, rgba(15, 23, 39, 0.96) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brand-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hourglass-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--gold-bright) 0%, var(--gold-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(245, 184, 61, 0.28);
+    color: #1a1204;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--gold-bright);
+    line-height: 1.15;
+  }
+
+  .brand-text p {
+    margin: 3px 0 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .token-wallet-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(180deg, rgba(245, 184, 61, 0.22) 0%, rgba(201, 134, 20, 0.16) 100%);
+    border: 1px solid rgba(255, 211, 105, 0.55);
+    border-radius: 999px;
+    padding: 7px 13px;
+    box-shadow: 0 4px 14px rgba(245, 184, 61, 0.18);
+    position: relative;
+  }
+
+  .token-coin-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff0a6, var(--gold) 65%, var(--gold-dark));
+    color: #1a1204;
+    font-size: 0.76rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px rgba(255, 211, 105, 0.45);
+  }
+
+  .token-amount {
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: var(--gold-bright);
+    letter-spacing: 0.02em;
+  }
+
+  .token-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  @keyframes tokenPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.16); border-color: #fff; }
+    100% { transform: scale(1); }
+  }
+
+  .token-wallet-badge.pop {
+    animation: tokenPop 0.35s ease-out;
+  }
+
+  .nav-controls-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .nav-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .nav-btn:active {
+    transform: scale(0.97);
+  }
+
+  .pack-opener-btn {
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 65%, var(--gold-dark) 100%);
+    color: #181004;
+    box-shadow: 0 6px 18px rgba(245, 184, 61, 0.28);
+  }
+
+  .pack-opener-btn.inactive {
+    background: var(--card-slate-2);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    box-shadow: none;
+  }
+
+  .inventory-btn {
+    background: var(--card-slate-2);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    padding: 10px 11px;
+  }
+
+  .inventory-btn.active {
+    border-color: var(--gold);
+    background: rgba(245, 184, 61, 0.16);
+    color: var(--gold-bright);
+  }
+
+  .inv-count-pill {
+    background: rgba(8, 13, 24, 0.75);
+    color: var(--text-main);
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .icon-toggle-btn {
+    min-width: 42px;
+    height: 41px;
+    padding: 0 9px;
+    border-radius: 12px;
+    background: var(--card-slate-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--gold-bright);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+
+  .icon-toggle-btn.off {
+    color: var(--text-muted);
+    opacity: 0.72;
+  }
+
+  /* Pack Selector Tabs */
+  .pack-selector-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .pack-type-card {
+    background: linear-gradient(180deg, rgba(24, 36, 58, 0.94) 0%, rgba(14, 22, 38, 0.98) 100%);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 11px 12px;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .pack-type-card:active {
+    transform: scale(0.98);
+  }
+
+  .pack-type-card.selected-standard {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(245, 184, 61, 0.22);
+    background: linear-gradient(180deg, rgba(44, 39, 28, 0.94) 0%, rgba(16, 23, 39, 0.98) 100%);
+  }
+
+  .pack-type-card.selected-rare {
+    border-color: #38e8ff;
+    box-shadow: 0 0 22px rgba(0, 212, 255, 0.28), 0 0 36px rgba(255, 110, 199, 0.16);
+    background: linear-gradient(180deg, rgba(16, 40, 68, 0.95) 0%, rgba(26, 17, 46, 0.98) 100%);
+  }
+
+  .pack-type-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .pack-type-name {
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+
+  .pack-cost-pill {
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .pack-cost-pill.free {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.5);
+  }
+
+  .pack-cost-pill.tokens {
+    background: rgba(0, 212, 255, 0.18);
+    color: #38e8ff;
+    border: 1px solid rgba(0, 212, 255, 0.65);
+  }
+
+  .pack-type-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  /* Rarities Panel */
+  .rarities-panel {
+    background: linear-gradient(180deg, rgba(21, 31, 50, 0.92) 0%, rgba(14, 21, 36, 0.95) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 12px 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .rarities-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .rarities-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+
+  .rarity-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .chip-Common { background: var(--common-bg); border-color: var(--common-border); color: var(--common-text); }
+  .chip-Uncommon { background: var(--uncommon-bg); border-color: var(--uncommon-border); color: var(--uncommon-text); }
+  .chip-Rare { background: var(--rare-bg); border-color: var(--rare-border); color: var(--rare-text); }
+  .chip-Epic { background: var(--epic-bg); border-color: var(--epic-border); color: var(--epic-text); }
+  .chip-Legendary { background: var(--legendary-bg); border-color: var(--legendary-border); color: var(--legendary-text); }
+  .chip-Mythic { background: var(--mythic-bg); border-color: var(--mythic-border); color: var(--mythic-text); }
+  .chip-Exotic { background: var(--exotic-bg); border-color: var(--exotic-border); color: var(--exotic-text); }
+  .chip-Divine { background: var(--divine-bg); border-color: var(--divine-border); color: var(--divine-text); }
+
+  /* Booster Pack Card */
+  #sealedPackStage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-top: 2px;
+  }
+
+  .booster-wrapper {
+    width: 100%;
+    max-width: 390px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    user-select: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .booster-wrapper.rare-mode {
+    border: 1.5px solid rgba(0, 212, 255, 0.75);
+    box-shadow: 0 20px 48px rgba(0, 180, 255, 0.28), 0 0 36px rgba(255, 110, 199, 0.2);
+  }
+
+  .booster-wrapper.locked {
+    opacity: 0.86;
+  }
+
+  .tear-strip {
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 62%, #d99316 100%);
+    color: #1a1204;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px dashed rgba(26, 18, 4, 0.55);
+    cursor: grab;
+    touch-action: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background 0.25s ease;
+  }
+
+  .booster-wrapper.rare-mode .tear-strip {
+    background: linear-gradient(90deg, #00d4ff 0%, #38bdf8 48%, #ff6ec7 100%);
+    color: #06101f;
+    border-bottom: 2px dashed rgba(6, 16, 31, 0.55);
+  }
+
+  .tear-strip:active {
+    cursor: grabbing;
+  }
+
+  .tear-strip.ripping {
+    transform: translate3d(65px, -60px, 0) rotate(14deg);
+    opacity: 0;
+  }
+
+  .tear-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .tear-strip-right {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pack-body {
+    background: radial-gradient(circle at 50% 25%, #23334f 0%, #141f33 65%, #0e1626 100%);
+    padding: 34px 24px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+  }
+
+  .booster-wrapper.rare-mode .pack-body {
+    background: radial-gradient(circle at 50% 22%, #133b63 0%, #191c3d 58%, #0b0e1e 100%);
+  }
+
+  .pack-body.ripping {
+    transform: scale(0.98);
+    opacity: 0.75;
+  }
+
+  .temple-medallion {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(245, 184, 61, 0.12);
+    border: 2px solid rgba(245, 184, 61, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    color: var(--gold-bright);
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 24px rgba(245, 184, 61, 0.14);
+    transition: all 0.25s ease;
+  }
+
+  .booster-wrapper.rare-mode .temple-medallion {
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.22), rgba(255, 110, 199, 0.16));
+    border-color: #38e8ff;
+    color: #7df3ff;
+    box-shadow: 0 0 26px rgba(0, 212, 255, 0.35), inset 0 0 24px rgba(255, 110, 199, 0.25);
+  }
+
+  .deck-kicker {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .booster-wrapper.rare-mode .deck-kicker {
+    color: #38e8ff;
+  }
+
+  .deck-heading {
+    margin: 0 0 12px;
+    font-size: 1.95rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .deck-desc {
+    margin: 0;
+    max-width: 280px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .pack-notice-banner {
+    min-height: 22px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #fda4af;
+    text-align: center;
+  }
+
+  /* Green Felt Table Section */
+  #feltTableSection {
+    display: none;
+    background:
+      radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), transparent 60%),
+      linear-gradient(180deg, var(--felt-light) 0%, var(--felt-mid) 50%, var(--felt-dark) 100%);
+    border: 6px solid #3b2514;
+    outline: 2px solid rgba(245, 184, 61, 0.4);
+    border-radius: 20px;
+    padding: 14px 12px 20px;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.55), var(--shadow);
+  }
+
+  #feltTableSection.active {
+    display: block;
+  }
+
+  .table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .table-status-badge {
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .table-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .table-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.82);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.14s ease, opacity 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .table-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .table-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .table-btn.gold-action {
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+    color: #181004;
+    border-color: var(--gold-bright);
+  }
+
+  .felt-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .felt-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .dealt-card-slot {
+    width: min(162px, 45%);
+    height: 248px;
+    perspective: 1000px;
+    position: relative;
+  }
+
+  .dealt-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .dealt-card-inner.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .dealt-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dealt-back {
+    background: linear-gradient(155deg, #1b2a44 0%, #0e1626 100%);
+    border: 2px solid var(--gold);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .dealt-back.rare-back {
+    background: linear-gradient(155deg, #103258 0%, #1b163c 100%);
+    border: 2px solid #38e8ff;
+  }
+
+  .dealt-back-mark {
+    font-size: 1.5rem;
+    color: var(--gold-bright);
+    margin-bottom: 4px;
+  }
+
+  .dealt-back.rare-back .dealt-back-mark {
+    color: #38e8ff;
+  }
+
+  .dealt-back-text {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Flipped front: dark/black surface with high-contrast rarity accent */
+  .dealt-front {
+    transform: rotateY(180deg);
+    background: linear-gradient(175deg, #111622 0%, #090c13 100%);
+    color: #f8fafc;
+    border: 2.5px solid #94a3b8;
+  }
+
+  .dealt-front.rarity-Common {
+    border-color: #94a3b8;
+    box-shadow: inset 0 0 14px rgba(148, 163, 184, 0.14);
+  }
+
+  .dealt-front.rarity-Uncommon {
+    border-color: #34d399;
+    box-shadow: inset 0 0 16px rgba(52, 211, 153, 0.18);
+  }
+
+  .dealt-front.rarity-Rare {
+    border-color: #60a5fa;
+    box-shadow: inset 0 0 18px rgba(96, 165, 250, 0.22);
+  }
+
+  .dealt-front.rarity-Epic {
+    border-color: #c084fc;
+    box-shadow: inset 0 0 20px rgba(192, 132, 252, 0.26);
+  }
+
+  .dealt-front.rarity-Legendary {
+    border-color: #fbbf24;
+    box-shadow: inset 0 0 22px rgba(251, 191, 36, 0.3);
+  }
+
+  .dealt-front.rarity-Mythic {
+    border-color: #fb7185;
+    box-shadow: inset 0 0 24px rgba(251, 113, 133, 0.34);
+  }
+
+  .dealt-front.rarity-Exotic {
+    border-color: #00d4ff;
+    background: linear-gradient(175deg, #071929 0%, #040b14 100%);
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.35), inset 0 0 24px rgba(0, 212, 255, 0.28);
+  }
+
+  .dealt-front.rarity-Divine {
+    border-color: #ff6ec7;
+    background: linear-gradient(175deg, #240c24 0%, #0d0512 100%);
+    box-shadow: 0 0 20px rgba(255, 110, 199, 0.45), inset 0 0 26px rgba(255, 110, 199, 0.34);
+  }
+
+  .dealt-front-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .dealt-rarity-tag {
+    font-size: 0.63rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+
+  .rarity-Common .dealt-rarity-tag { background: var(--common-bg); border-color: var(--common-border); color: var(--common-text); }
+  .rarity-Uncommon .dealt-rarity-tag { background: var(--uncommon-bg); border-color: var(--uncommon-border); color: var(--uncommon-text); }
+  .rarity-Rare .dealt-rarity-tag { background: var(--rare-bg); border-color: var(--rare-border); color: var(--rare-text); }
+  .rarity-Epic .dealt-rarity-tag { background: var(--epic-bg); border-color: var(--epic-border); color: var(--epic-text); }
+  .rarity-Legendary .dealt-rarity-tag { background: var(--legendary-bg); border-color: var(--legendary-border); color: var(--legendary-text); }
+  .rarity-Mythic .dealt-rarity-tag { background: var(--mythic-bg); border-color: var(--mythic-border); color: var(--mythic-text); }
+  .rarity-Exotic .dealt-rarity-tag { background: var(--exotic-bg); border-color: var(--exotic-border); color: var(--exotic-text); }
+  .rarity-Divine .dealt-rarity-tag { background: var(--divine-bg); border-color: var(--divine-border); color: var(--divine-text); }
+
+  .dealt-token-pill {
+    font-size: 0.62rem;
+    font-weight: 900;
+    color: var(--gold-bright);
+    background: rgba(245, 184, 61, 0.16);
+    border: 1px solid rgba(245, 184, 61, 0.45);
+    border-radius: 999px;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+
+  .dealt-title {
+    margin: 5px 0 2px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .dealt-year {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fcd34d;
+  }
+
+  .dealt-summary {
+    font-size: 0.71rem;
+    line-height: 1.32;
+    color: #cbd5e1;
+    overflow-y: auto;
+    max-height: 80px;
+  }
+
+  .dealt-info-btn {
+    align-self: flex-end;
+    border: 1px solid rgba(245, 184, 61, 0.45);
+    background: rgba(245, 184, 61, 0.14);
+    color: var(--gold-bright);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Floating +Tokens Popup */
+  @keyframes tokenFloatUp {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 6px) scale(0.85);
+    }
+    20% {
+      opacity: 1;
+      transform: translate(-50%, -6px) scale(1.06);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -34px) scale(0.95);
+    }
+  }
+
+  .floating-token-toast {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #ffe082, #f5b83d);
+    color: #1a1204;
+    font-size: 0.76rem;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    z-index: 30;
+    white-space: nowrap;
+    animation: tokenFloatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Inventory Section */
+  #inventoryPanel {
+    display: none;
+    position: relative;
+    background: linear-gradient(180deg, rgba(22, 33, 53, 0.95) 0%, rgba(13, 20, 34, 0.98) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  #inventoryPanel.active {
+    display: block;
+  }
+
+  .inv-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .inv-top-bar h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--gold-bright);
+  }
+
+  .inv-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .inv-filters input,
+  .inv-filters select {
+    background: #0f1829;
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+
+  .inv-filters input {
+    flex: 1 1 180px;
+  }
+
+  .inv-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-height: 44px;
+  }
+
+  .inv-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  .inv-item-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .inv-item-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .inv-item-badge {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+    white-space: nowrap;
+  }
+
+  /* Trash Bin Reset Animation */
+  .trash-reset-btn {
+    border-color: rgba(251, 113, 133, 0.45);
+    background: rgba(225, 29, 72, 0.14);
+    color: #fda4af;
+  }
+
+  .trash-reset-btn:hover:not(:disabled) {
+    border-color: rgba(251, 113, 133, 0.8);
+    background: rgba(225, 29, 72, 0.24);
+  }
+
+  .trash-can-icon {
+    width: 16px;
+    height: 16px;
+    overflow: visible;
+    flex-shrink: 0;
+  }
+
+  .trash-can-lid {
+    transform-origin: 4px 6px;
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .trash-reset-btn.lid-open .trash-can-lid {
+    transform: rotate(-36deg) translateY(-1.5px);
+  }
+
+  .trash-reset-btn.bin-gulp {
+    animation: trashGulp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes trashGulp {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.24) rotate(-5deg); }
+    75% { transform: scale(0.92) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .trash-flying-card {
+    position: fixed;
+    z-index: 1200;
+    pointer-events: none;
+    margin: 0;
+    background: linear-gradient(135deg, #243656 0%, #111a2e 100%);
+    border: 1px solid rgba(245, 184, 61, 0.7);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    transition:
+      transform 0.52s cubic-bezier(0.55, 0.05, 0.68, 0.19),
+      opacity 0.52s ease-in;
+  }
+
+  /* Legendary, Mythic, Exotic & Divine Reveal Animations */
+  @keyframes legendaryFlipPulse {
+    0% {
+      transform: rotateY(180deg) scale(1);
+      box-shadow: 0 0 0 rgba(251, 191, 36, 0), inset 0 0 22px rgba(251, 191, 36, 0.3);
+    }
+    38% {
+      transform: rotateY(180deg) scale(1.08) translateY(-6px);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.85), 0 0 52px rgba(245, 184, 61, 0.5), inset 0 0 30px rgba(255, 211, 105, 0.45);
+    }
+    70% {
+      transform: rotateY(180deg) scale(1.02) translateY(-2px);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.55), inset 0 0 24px rgba(251, 191, 36, 0.32);
+    }
+    100% {
+      transform: rotateY(180deg) scale(1);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25), inset 0 0 22px rgba(251, 191, 36, 0.3);
+    }
+  }
+
+  @keyframes legendaryShimmerSweep {
+    0% {
+      transform: translateX(-140%) skewX(-24deg);
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateX(240%) skewX(-24deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes mythicOverdriveReveal {
+    0% {
+      transform: rotateY(180deg) scale(1);
+      box-shadow: 0 0 0 rgba(251, 113, 133, 0), inset 0 0 24px rgba(251, 113, 133, 0.34);
+      filter: hue-rotate(0deg) brightness(1);
+    }
+    25% {
+      transform: rotateY(180deg) scale(1.13) translateY(-8px) rotate(-1.5deg);
+      box-shadow: 0 0 34px rgba(251, 113, 133, 0.95), 0 0 68px rgba(192, 132, 252, 0.7), inset 0 0 36px rgba(255, 255, 255, 0.35);
+      filter: hue-rotate(16deg) brightness(1.18);
+    }
+    55% {
+      transform: rotateY(180deg) scale(1.09) translateY(-5px) rotate(1.5deg);
+      box-shadow: 0 0 38px rgba(244, 63, 94, 0.9), 0 0 74px rgba(251, 191, 36, 0.65), inset 0 0 34px rgba(251, 113, 133, 0.45);
+      filter: hue-rotate(-14deg) brightness(1.12);
+    }
+    82% {
+      transform: rotateY(180deg) scale(1.03) translateY(-2px) rotate(0deg);
+      box-shadow: 0 0 22px rgba(251, 113, 133, 0.65), inset 0 0 26px rgba(251, 113, 133, 0.38);
+      filter: hue-rotate(0deg) brightness(1.04);
+    }
+    100% {
+      transform: rotateY(180deg) scale(1);
+      box-shadow: 0 0 16px rgba(251, 113, 133, 0.35), inset 0 0 24px rgba(251, 113, 133, 0.34);
+      filter: hue-rotate(0deg) brightness(1);
+    }
+  }
+
+  /* Exotic Electric Blue Surge */
+  @keyframes exoticElectricSurge {
+    0% {
+      transform: rotateY(180deg) scale(1);
+      box-shadow: 0 0 0 rgba(0, 212, 255, 0), inset 0 0 24px rgba(0, 212, 255, 0.3);
+      filter: brightness(1);
+    }
+    18% {
+      transform: rotateY(180deg) scale(1.15) translateY(-10px) rotate(-2deg);
+      box-shadow: 0 0 38px #00d4ff, 0 0 76px rgba(0, 140, 255, 0.85), inset 0 0 42px rgba(180, 248, 255, 0.65);
+      filter: brightness(1.35);
+    }
+    36% {
+      transform: rotateY(180deg) scale(1.12) translateY(-8px) rotate(2.2deg);
+      box-shadow: 0 0 44px #38e8ff, 0 0 85px rgba(0, 212, 255, 0.9), inset 0 0 36px rgba(255, 255, 255, 0.5);
+      filter: brightness(1.15);
+    }
+    56% {
+      transform: rotateY(180deg) scale(1.14) translateY(-9px) rotate(-1.4deg);
+      box-shadow: 0 0 40px #00d4ff, 0 0 72px rgba(56, 232, 255, 0.8);
+      filter: brightness(1.3);
+    }
+    80% {
+      transform: rotateY(180deg) scale(1.04) translateY(-3px) rotate(0deg);
+      box-shadow: 0 0 26px rgba(0, 212, 255, 0.65);
+      filter: brightness(1.08);
+    }
+    100% {
+      transform: rotateY(180deg) scale(1);
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.4), inset 0 0 24px rgba(0, 212, 255, 0.28);
+      filter: brightness(1);
+    }
+  }
+
+  /* Divine Pink Ascension */
+  @keyframes divinePinkAscension {
+    0% {
+      transform: rotateY(180deg) scale(1);
+      box-shadow: 0 0 0 rgba(255, 110, 199, 0);
+      filter: brightness(1);
+    }
+    22% {
+      transform: rotateY(180deg) scale(1.18) translateY(-13px) rotate(-2.5deg);
+      box-shadow: 0 0 46px #ff6ec7, 0 0 92px rgba(255, 157, 226, 0.9), 0 0 120px rgba(255, 255, 255, 0.55), inset 0 0 46px rgba(255, 230, 247, 0.75);
+      filter: brightness(1.42);
+    }
+    48% {
+      transform: rotateY(180deg) scale(1.15) translateY(-11px) rotate(2.5deg);
+      box-shadow: 0 0 52px #ff4da6, 0 0 96px rgba(255, 110, 199, 0.92), inset 0 0 40px rgba(255, 255, 255, 0.6);
+      filter: brightness(1.28);
+    }
+    74% {
+      transform: rotateY(180deg) scale(1.08) translateY(-5px) rotate(-1deg);
+      box-shadow: 0 0 34px rgba(255, 110, 199, 0.8), 0 0 68px rgba(255, 157, 226, 0.6);
+      filter: brightness(1.14);
+    }
+    100% {
+      transform: rotateY(180deg) scale(1);
+      box-shadow: 0 0 22px rgba(255, 110, 199, 0.48), inset 0 0 26px rgba(255, 110, 199, 0.34);
+      filter: brightness(1);
+    }
+  }
+
+  @keyframes mythicAuraPulse {
+    0% {
+      opacity: 0.95;
+      transform: scale(0.85);
+    }
+    65% {
+      opacity: 0.55;
+      transform: scale(1.26);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.46);
+    }
+  }
+
+  @keyframes divineHaloSpin {
+    0% {
+      opacity: 1;
+      transform: scale(0.75) rotate(0deg);
+    }
+    60% {
+      opacity: 0.8;
+      transform: scale(1.34) rotate(120deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.6) rotate(220deg);
+    }
+  }
+
+  @keyframes mythicSparkBurst {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx, 0px), var(--dy, -40px)) scale(0.18) rotate(180deg);
+    }
+  }
+
+  .dealt-front.anim-legendary {
+    position: relative;
+    overflow: hidden;
+    animation: legendaryFlipPulse 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 6;
+  }
+
+  .dealt-front.anim-legendary::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: 0;
+    width: 48%;
+    height: 140%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 232, 150, 0.65) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+    animation: legendaryShimmerSweep 0.85s ease-out forwards;
+  }
+
+  .dealt-front.anim-mythic {
+    position: relative;
+    overflow: visible;
+    animation: mythicOverdriveReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 8;
+  }
+
+  .dealt-front.anim-mythic::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 18px;
+    border: 2px solid rgba(251, 113, 133, 0.85);
+    background: radial-gradient(circle, rgba(251, 113, 133, 0.28) 0%, rgba(192, 132, 252, 0.14) 55%, transparent 75%);
+    pointer-events: none;
+    animation: mythicAuraPulse 1.1s ease-out forwards;
+  }
+
+  .dealt-front.anim-mythic::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(
+      120deg,
+      rgba(251, 113, 133, 0) 15%,
+      rgba(255, 255, 255, 0.45) 48%,
+      rgba(251, 191, 36, 0.35) 54%,
+      rgba(192, 132, 252, 0) 85%
+    );
+    pointer-events: none;
+    animation: legendaryShimmerSweep 0.95s ease-out forwards;
+  }
+
+  .dealt-front.anim-exotic {
+    position: relative;
+    overflow: visible;
+    animation: exoticElectricSurge 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 10;
+  }
+
+  .dealt-front.anim-exotic::before {
+    content: "";
+    position: absolute;
+    inset: -11px;
+    border-radius: 20px;
+    border: 2.5px solid #38e8ff;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.38) 0%, rgba(56, 189, 248, 0.16) 58%, transparent 78%);
+    pointer-events: none;
+    animation: mythicAuraPulse 1.25s ease-out forwards;
+  }
+
+  .dealt-front.anim-exotic::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(
+      115deg,
+      rgba(0, 212, 255, 0) 10%,
+      rgba(224, 247, 255, 0.72) 48%,
+      rgba(0, 212, 255, 0.45) 56%,
+      rgba(0, 212, 255, 0) 90%
+    );
+    pointer-events: none;
+    animation: legendaryShimmerSweep 1.05s ease-out forwards;
+  }
+
+  .dealt-front.anim-divine {
+    position: relative;
+    overflow: visible;
+    animation: divinePinkAscension 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 12;
+  }
+
+  .dealt-front.anim-divine::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 22px;
+    border: 3px dashed #ff9de2;
+    background: radial-gradient(circle, rgba(255, 110, 199, 0.48) 0%, rgba(255, 255, 255, 0.22) 45%, transparent 76%);
+    pointer-events: none;
+    animation: divineHaloSpin 1.45s ease-out forwards;
+  }
+
+  .dealt-front.anim-divine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(
+      125deg,
+      rgba(255, 110, 199, 0) 10%,
+      rgba(255, 255, 255, 0.85) 47%,
+      rgba(255, 157, 226, 0.55) 55%,
+      rgba(255, 110, 199, 0) 90%
+    );
+    pointer-events: none;
+    animation: legendaryShimmerSweep 1.15s ease-out forwards;
+  }
+
+  .mythic-spark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 25;
+    animation: mythicSparkBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Screen Flash Overlay for Exotic & Divine */
+  @keyframes rarityScreenFlash {
+    0% { opacity: 0.55; }
+    100% { opacity: 0; }
+  }
+
+  .rarity-flash-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1500;
+    animation: rarityScreenFlash 0.75s ease-out forwards;
+  }
+
+  /* Info Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 460px;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    background: #152035;
+    color: var(--text-main);
+    border: 1px solid rgba(245, 184, 61, 0.45);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--gold-bright);
+  }
+
+  .modal-close {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="app-container">
+  <header class="header-card">
+    <div class="brand-top-bar">
+      <div class="brand-row">
+        <div class="hourglass-badge" aria-hidden="true">⧗</div>
+        <div class="brand-text">
+          <h1>CHRONOVAULT</h1>
+          <p>Historic World Events</p>
+        </div>
+      </div>
+      <div class="token-wallet-badge" id="tokenWalletBadge" title="Earn tokens by flipping cards!">
+        <span class="token-coin-icon" aria-hidden="true">◈</span>
+        <span class="token-amount" id="tokenBalanceText">0</span>
+        <span class="token-label">Tokens</span>
+      </div>
+    </div>
+    <div class="nav-controls-row">
+      <button type="button" class="nav-btn pack-opener-btn" id="packOpenerTabBtn">
+        <span>▣</span>
+        <span>Packs</span>
+      </button>
+      <button type="button" class="nav-btn inventory-btn" id="inventoryTabBtn">
+        <span>🏛</span>
+        <span>Inventory</span>
+        <span class="inv-count-pill" id="inventoryCountPill">0/116</span>
+      </button>
+      <button type="button" class="icon-toggle-btn" id="musicToggleBtn" aria-label="Toggle elevator background music" title="Toggle Elevator Music">
+        <span>🎵</span>
+        <span id="musicStateLabel">On</span>
+      </button>
+      <button type="button" class="icon-toggle-btn" id="soundToggleBtn" aria-label="Toggle sound effects" title="Toggle Sound Effects">🔊</button>
+    </div>
+  </header>
+
+  <section class="pack-selector-bar" aria-label="Choose Pack Type">
+    <button type="button" class="pack-type-card selected-standard" id="selectStandardPackBtn">
+      <div class="pack-type-top">
+        <span class="pack-type-name">Standard Pack</span>
+        <span class="pack-cost-pill free">Free</span>
+      </div>
+      <div class="pack-type-sub">Common through Mythic • Earn tokens on every card</div>
+    </button>
+    <button type="button" class="pack-type-card" id="selectRarePackBtn">
+      <div class="pack-type-top">
+        <span class="pack-type-name">Rare Pack</span>
+        <span class="pack-cost-pill tokens">500 Tokens</span>
+      </div>
+      <div class="pack-type-sub">No Common/Uncommon • Adds Exotic (0.5%) &amp; Divine (0.1%)</div>
+    </button>
+  </section>
+
+  <section class="rarities-panel" aria-label="Card Rarity Drop Rates">
+    <div class="rarities-grid" id="raritiesGrid"></div>
+  </section>
+
+  <div id="sealedPackStage">
+    <div class="booster-wrapper" id="boosterWrapper">
+      <div class="tear-strip" id="tearStrip" role="button" tabindex="0" aria-label="Tear here to open pack">
+        <div class="tear-strip-left">
+          <span>✂</span>
+          <span id="tearStripText">TEAR HERE</span>
+        </div>
+        <div class="tear-strip-right">
+          <span>SLIDE / TAP</span>
+          <span>→</span>
+        </div>
+      </div>
+      <div class="pack-body" id="packBody" role="button" tabindex="0" aria-label="ChronoVault World Events Deck">
+        <div class="temple-medallion" id="packMedallion" aria-hidden="true">🏛</div>
+        <div class="deck-kicker" id="packKicker">ChronoVault Standard Deck</div>
+        <h2 class="deck-heading" id="packHeading">World Events</h2>
+        <p class="deck-desc" id="packDesc">Tear off the top seal to deal 5 historic event cards and earn tokens.</p>
+      </div>
+    </div>
+    <div class="pack-notice-banner" id="packNoticeBanner" role="status"></div>
+  </div>
+
+  <section id="feltTableSection" aria-label="Dealt Historic Cards Table">
+    <div class="table-toolbar">
+      <div class="table-status-badge" id="tableStatusText">5 cards dealt — tap to flip</div>
+      <div class="table-actions">
+        <button type="button" class="table-btn" id="flipAllTableBtn">Flip All</button>
+        <button type="button" class="table-btn gold-action" id="nextPackTableBtn">Next Pack</button>
+      </div>
+    </div>
+    <div class="felt-rows">
+      <div class="felt-row" id="feltTopRow"></div>
+      <div class="felt-row" id="feltBottomRow"></div>
+    </div>
+  </section>
+
+  <section id="inventoryPanel" aria-label="Collected Cards Archive">
+    <div class="inv-top-bar">
+      <h2 id="invHeading">Collected Archive (0/116)</h2>
+      <button type="button" class="table-btn trash-reset-btn" id="resetArchiveBtn" aria-label="Reset collected cards into trash bin">
+        <svg class="trash-can-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="trash-can-lid">
+            <path d="M3 6h18" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </g>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          <line x1="10" y1="11" x2="10" y2="17" />
+          <line x1="14" y1="11" x2="14" y2="17" />
+        </svg>
+        <span>Reset</span>
+      </button>
+    </div>
+    <div class="inv-filters">
+      <input type="search" id="invSearchInput" placeholder="Search title, era, year..." />
+      <select id="invRaritySelect">
+        <option value="ALL">All Rarities</option>
+        <option value="Common">Common</option>
+        <option value="Uncommon">Uncommon</option>
+        <option value="Rare">Rare</option>
+        <option value="Epic">Epic</option>
+        <option value="Legendary">Legendary</option>
+        <option value="Mythic">Mythic</option>
+        <option value="Exotic">Exotic</option>
+        <option value="Divine">Divine</option>
+      </select>
+    </div>
+    <div class="inv-list" id="invList"></div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="modalCardTitle">
+  <div class="modal-card" id="modalCardBox">
+    <div class="modal-header">
+      <div>
+        <div id="modalCardMeta" style="font-size:0.75rem;font-weight:700;color:#fcd34d;margin-bottom:2px;"></div>
+        <h3 id="modalCardTitle">Event Title</h3>
+      </div>
+      <button type="button" class="modal-close" id="closeModalBtn">Close</button>
+    </div>
+    <p id="modalCardBody" style="margin:0;font-size:0.92rem;line-height:1.55;color:#e2e8f0;"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "chronovault_finished_archive_v1";
+  const TOKENS_STORAGE_KEY = "chronovault_tokens_v1";
+  const RARE_PACK_COST = 500;
+
+  const TOKEN_REWARDS = {
+    Common: 50,
+    Uncommon: 60,
+    Rare: 75,
+    Epic: 100,
+    Legendary: 250,
+    Mythic: 500,
+    Exotic: 1000,
+    Divine: 2500
+  };
+
+  const STANDARD_RARITY_POOL = [
+    { name: "Common", weight: 50, label: "Common (50%)" },
+    { name: "Uncommon", weight: 40, label: "Uncommon (40%)" },
+    { name: "Rare", weight: 25, label: "Rare (25%)" },
+    { name: "Epic", weight: 10, label: "Epic (10%)" },
+    { name: "Legendary", weight: 3, label: "Legendary (3%)" },
+    { name: "Mythic", weight: 1, label: "Mythic (1%)" }
+  ];
+
+  // Rare Pack removes Common & Uncommon and adds Exotic (0.5%) & Divine (0.1%)
+  const RARE_PACK_POOL = [
+    { name: "Rare", weight: 64.4, label: "Rare (64.4%)" },
+    { name: "Epic", weight: 25.0, label: "Epic (25%)" },
+    { name: "Legendary", weight: 7.5, label: "Legendary (7.5%)" },
+    { name: "Mythic", weight: 2.5, label: "Mythic (2.5%)" },
+    { name: "Exotic", weight: 0.5, label: "Exotic (0.5%)" },
+    { name: "Divine", weight: 0.1, label: "Divine (0.1%)" }
+  ];
+
+  const EVENTS_DATA = [
+    { id: "HE-01", title: "Invention of Cuneiform", year: "c. 3200 BCE", era: "Ancient Mesopotamia", rarity: "Common", summary: "Early wedge-shaped script records grain, trade, and civic life in Sumer." },
+    { id: "HE-02", title: "Great Pyramid at Giza", year: "c. 2560 BCE", era: "Old Kingdom Egypt", rarity: "Rare", summary: "Monumental limestone tomb built for Pharaoh Khufu with organized labor." },
+    { id: "HE-03", title: "Code of Hammurabi", year: "c. 1754 BCE", era: "Babylon", rarity: "Uncommon", summary: "Inscribed laws outline civil, commercial, and criminal rules in ancient Babylon." },
+    { id: "HE-04", title: "First Olympic Games", year: "776 BCE", era: "Ancient Greece", rarity: "Common", summary: "Athletic games at Olympia honor Zeus and bring a sacred truce among city-states." },
+    { id: "HE-05", title: "Founding of Roman Republic", year: "509 BCE", era: "Classical Rome", rarity: "Uncommon", summary: "Rome transitions from monarchy to elected magistrates and the Senate." },
+    { id: "HE-06", title: "Alexander's Campaigns", year: "334\u2013323 BCE", era: "Hellenistic Age", rarity: "Epic", summary: "Macedonian expeditions link Greek, Persian, Egyptian, and South Asian worlds." },
+    { id: "HE-07", title: "Qin Unifies China", year: "221 BCE", era: "Imperial China", rarity: "Rare", summary: "First unified Chinese empire standardizes weights, script, and infrastructure." },
+    { id: "HE-08", title: "Opening of the Silk Road", year: "c. 130 BCE", era: "Han & Central Asia", rarity: "Uncommon", summary: "Overland trade routes connect East Asia with Central Asia and the Mediterranean." },
+    { id: "HE-09", title: "Papermaking Refined in China", year: "105 CE", era: "Han Dynasty", rarity: "Common", summary: "Cai Lun's papermaking process makes writing materials far more accessible." },
+    { id: "HE-10", title: "Fall of Western Rome", year: "476 CE", era: "Late Antiquity", rarity: "Epic", summary: "Imperial authority in Western Europe ends, giving way to regional kingdoms." },
+    { id: "HE-11", title: "House of Wisdom in Baghdad", year: "c. 800s CE", era: "Islamic Golden Age", rarity: "Rare", summary: "Scholars translate and expand works in astronomy, algebra, medicine, and philosophy." },
+    { id: "HE-12", title: "Magna Carta Sealed", year: "1215", era: "Medieval England", rarity: "Rare", summary: "Royal charter affirms legal limits on monarchical power and due process." },
+    { id: "HE-13", title: "Mansa Musa's Pilgrimage", year: "1324", era: "Mali Empire", rarity: "Legendary", summary: "West African ruler journeys to Mecca, showcasing Mali's wealth and scholarship." },
+    { id: "HE-14", title: "Gutenberg Printing Press", year: "c. 1440", era: "Renaissance Europe", rarity: "Legendary", summary: "Movable metal type speeds book production and widens access to written ideas." },
+    { id: "HE-15", title: "Fall of Constantinople", year: "1453", era: "Late Medieval", rarity: "Epic", summary: "Ottoman forces capture Constantinople, ending the Byzantine Empire." },
+    { id: "HE-16", title: "Copernican Heliocentrism", year: "1543", era: "Scientific Revolution", rarity: "Rare", summary: "Places the Sun rather than Earth at the center of the planetary system." },
+    { id: "HE-17", title: "Newton's Principia", year: "1687", era: "Scientific Revolution", rarity: "Legendary", summary: "Formulates laws of motion and universal gravitation." },
+    { id: "HE-18", title: "Watt Steam Engine Patent", year: "1769", era: "Industrial Revolution", rarity: "Rare", summary: "Improves steam efficiency to drive mills, mines, and mechanized industry." },
+    { id: "HE-19", title: "Declaration of Independence", year: "1776", era: "Age of Revolutions", rarity: "Uncommon", summary: "American colonies proclaim independence from Great Britain." },
+    { id: "HE-20", title: "Storming of the Bastille", year: "1789", era: "French Revolution", rarity: "Uncommon", summary: "Parisian uprising marks a pivotal turning point in the French Revolution." },
+    { id: "HE-21", title: "Haitian Revolution", year: "1791\u20131804", era: "Atlantic Revolutions", rarity: "Rare", summary: "Establishes the first free Black republic and abolishes slavery in Haiti." },
+    { id: "HE-22", title: "Smallpox Vaccine Trial", year: "1796", era: "Medical History", rarity: "Rare", summary: "Edward Jenner demonstrates protective immunization against smallpox." },
+    { id: "HE-23", title: "First Steam Passenger Rail", year: "1830", era: "Industrial Age", rarity: "Common", summary: "Liverpool and Manchester Railway pioneers regular intercity steam travel." },
+    { id: "HE-24", title: "Seneca Falls Convention", year: "1848", era: "19th-Century Reform", rarity: "Uncommon", summary: "Early women's rights gathering in New York adopts the Declaration of Sentiments." },
+    { id: "HE-25", title: "Origin of Species Published", year: "1859", era: "Modern Biology", rarity: "Legendary", summary: "Charles Darwin introduces natural selection as a key driver of evolution." },
+    { id: "HE-26", title: "Meiji Restoration", year: "1868", era: "Meiji Era", rarity: "Rare", summary: "Sweeping political, industrial, and educational reforms reshape Japan." },
+    { id: "HE-27", title: "Abolition in Brazil", year: "1888", era: "Late 19th Century", rarity: "Uncommon", summary: "Lei \u00c1urea ends legal slavery across Brazil." },
+    { id: "HE-28", title: "Wright Brothers Flight", year: "1903", era: "Aviation History", rarity: "Rare", summary: "First sustained, controlled, powered airplane flights occur at Kitty Hawk." },
+    { id: "HE-29", title: "Einstein's 1905 Papers", year: "1905", era: "Modern Physics", rarity: "Legendary", summary: "Special relativity, mass-energy equivalence, and light quanta reshape physics." },
+    { id: "HE-30", title: "World War I Begins", year: "1914", era: "20th Century", rarity: "Uncommon", summary: "Industrialized global conflict reshapes nations and borders across continents." },
+    { id: "HE-31", title: "Russian Revolutions", year: "1917", era: "20th Century", rarity: "Rare", summary: "Overthrows Tsarist rule and leads to the creation of the Soviet Union." },
+    { id: "HE-32", title: "Penicillin Discovered", year: "1928", era: "Medicine", rarity: "Rare", summary: "Alexander Fleming identifies antibacterial action in Penicillium mold." },
+    { id: "HE-33", title: "Great Depression Begins", year: "1929", era: "Interwar Era", rarity: "Uncommon", summary: "Global economic contraction triggers widespread unemployment and banking reform." },
+    { id: "HE-34", title: "World War II Ends", year: "1945", era: "Mid-20th Century", rarity: "Epic", summary: "Concludes global conflict and leads to the founding of the United Nations." },
+    { id: "HE-35", title: "Indian Independence", year: "1947", era: "Decolonization", rarity: "Rare", summary: "Ends British rule in South Asia and establishes independent India and Pakistan." },
+    { id: "HE-36", title: "Universal Declaration of Rights", year: "1948", era: "Postwar Law", rarity: "Uncommon", summary: "UN General Assembly adopts a foundational statement of human rights." },
+    { id: "HE-37", title: "DNA Double Helix Revealed", year: "1953", era: "Molecular Biology", rarity: "Legendary", summary: "Structure of DNA explains how genetic information is stored and copied." },
+    { id: "HE-38", title: "Bandung Conference", year: "1955", era: "Cold War Era", rarity: "Common", summary: "Asian and African nations meet in Indonesia to advance cooperation and self-rule." },
+    { id: "HE-39", title: "Sputnik 1 Launched", year: "1957", era: "Space Age", rarity: "Rare", summary: "First artificial satellite orbits Earth, opening the Space Age." },
+    { id: "HE-40", title: "March on Washington", year: "1963", era: "Civil Rights Era", rarity: "Rare", summary: "Historic civil rights demonstration calls for jobs, equality, and fair laws." },
+    { id: "HE-41", title: "Apollo 11 Moon Landing", year: "1969", era: "Space Exploration", rarity: "Mythic", summary: "First crewed landing on the Moon by Armstrong and Aldrin." },
+    { id: "HE-42", title: "First ARPANET Transmission", year: "1969", era: "Computing", rarity: "Uncommon", summary: "Host-to-host packet message lays groundwork for modern computer networks." },
+    { id: "HE-43", title: "Fall of the Berlin Wall", year: "1989", era: "End of Cold War", rarity: "Epic", summary: "Berliners breach the wall dividing East and West Berlin." },
+    { id: "HE-44", title: "World Wide Web Proposed", year: "1989", era: "Information Age", rarity: "Rare", summary: "Tim Berners-Lee proposes a global hypertext information system at CERN." },
+    { id: "HE-45", title: "End of Apartheid", year: "1994", era: "Modern History", rarity: "Rare", summary: "South Africa holds its first universal democratic elections." },
+    { id: "HE-46", title: "Human Genome Completed", year: "2003", era: "Genomics Era", rarity: "Uncommon", summary: "International project completes a reference sequence of the human genome." },
+    { id: "HE-47", title: "First Black Hole Image", year: "2019", era: "Astrophysics", rarity: "Mythic", summary: "Event Horizon Telescope captures the shadow of supermassive black hole M87*." },
+    { id: "HE-48", title: "Bronze Age Trade Collapse", year: "c. 1200 BCE", era: "Eastern Mediterranean", rarity: "Epic", summary: "Widespread disruption reshapes palace economies across the eastern Mediterranean." },
+    { id: "HE-49", title: "Battle of Marathon", year: "490 BCE", era: "Greco-Persian Wars", rarity: "Uncommon", summary: "Greek forces repel the first Persian invasion of mainland Greece." },
+    { id: "HE-50", title: "Teachings of Confucius", year: "c. 551\u2013479 BCE", era: "Spring & Autumn China", rarity: "Rare", summary: "Confucian ethics shape East Asian education, civic duty, and governance." },
+    { id: "HE-51", title: "Caesar Crosses the Rubicon", year: "49 BCE", era: "Late Roman Republic", rarity: "Rare", summary: "Crossing the Rubicon triggers civil war and transforms Roman politics." },
+    { id: "HE-52", title: "Edict of Milan", year: "313 CE", era: "Late Roman Empire", rarity: "Uncommon", summary: "Establishes religious tolerance within the Roman Empire." },
+    { id: "HE-53", title: "Al-Khwarizmi's Algebra", year: "c. 820 CE", era: "Abbasid Era", rarity: "Uncommon", summary: "Systematic algebraic methods advance mathematics across regions." },
+    { id: "HE-54", title: "Norse Voyages to Vinland", year: "c. 1000 CE", era: "Norse Atlantic", rarity: "Rare", summary: "Norse sailors reach North America and establish a coastal camp." },
+    { id: "HE-55", title: "Norman Conquest", year: "1066", era: "Medieval Europe", rarity: "Uncommon", summary: "Battle of Hastings reshapes English leadership, landholding, and institutions." },
+    { id: "HE-56", title: "Mongol Steppe Unification", year: "1206", era: "Eurasian Steppe", rarity: "Epic", summary: "Genghis Khan unites steppe confederations into a vast transcontinental empire." },
+    { id: "HE-57", title: "Black Death Pandemic", year: "1347\u20131351", era: "14th Century", rarity: "Epic", summary: "Severe plague pandemic alters populations, labor, and social life." },
+    { id: "HE-58", title: "Vasco da Gama Reaches India", year: "1498", era: "Maritime History", rarity: "Uncommon", summary: "Sails around southern Africa to link Europe and India by sea." },
+    { id: "HE-59", title: "Peace of Westphalia", year: "1648", era: "Early Modern Europe", rarity: "Uncommon", summary: "Treaties end the Thirty Years' War and affirm state sovereignty." },
+    { id: "HE-60", title: "Columbus Crosses Atlantic", year: "1492", era: "Age of Discovery", rarity: "Rare", summary: "Initiates sustained transatlantic links between the Americas and Afro-Eurasia." },
+    { id: "HE-61", title: "Battle of Kadesh", year: "c. 1274 BCE", era: "New Kingdom Egypt & Hittites", rarity: "Uncommon", summary: "Massive chariot clash ends in one of history's earliest recorded peace treaties." },
+    { id: "HE-62", title: "Founding of Carthage", year: "c. 814 BCE", era: "Phoenician Mediterranean", rarity: "Common", summary: "Phoenician settlers build a major maritime trading hub in North Africa." },
+    { id: "HE-63", title: "Cyrus Cylinder & Babylon", year: "539 BCE", era: "Achaemenid Persia", rarity: "Rare", summary: "Persian forces enter Babylon and issue an inscribed clay cylinder on governance." },
+    { id: "HE-64", title: "Battle of Thermopylae", year: "480 BCE", era: "Greco-Persian Wars", rarity: "Rare", summary: "A small Greek force holds a narrow mountain pass against a larger Persian army." },
+    { id: "HE-65", title: "Maurya Empire Under Ashoka", year: "c. 268\\u2013232 BCE", era: "Ancient India", rarity: "Epic", summary: "Rock and pillar edicts promote dharma, public welfare, and diplomacy across South Asia." },
+    { id: "HE-66", title: "Terracotta Army Buried", year: "c. 210 BCE", era: "Qin Dynasty", rarity: "Rare", summary: "Thousands of life-sized clay soldiers and horses guard Emperor Qin Shi Huang's tomb." },
+    { id: "HE-67", title: "Eruption of Mount Vesuvius", year: "79 CE", era: "Roman Empire", rarity: "Rare", summary: "Volcanic ash preserves Pompeii and Herculaneum in detailed Roman snapshots." },
+    { id: "HE-68", title: "Constantine Legalizes Christianity", year: "313 CE", era: "Late Antiquity", rarity: "Uncommon", summary: "Imperial policy shifts toward tolerating Christian worship across the empire." },
+    { id: "HE-69", title: "Hagia Sophia Dedicated", year: "537 CE", era: "Byzantine Empire", rarity: "Epic", summary: "Vast domed cathedral in Constantinople showcases ambitious Roman-Byzantine engineering." },
+    { id: "HE-70", title: "Nara Period & Golden Age of Japan", year: "710\\u2013794 CE", era: "Classical Japan", rarity: "Common", summary: "Permanent imperial capital at Nara fosters Buddhist temples, law codes, and literature." },
+    { id: "HE-71", title: "Charlemagne Crowned Emperor", year: "800 CE", era: "Carolingian Europe", rarity: "Rare", summary: "Frankish ruler unites much of Western Europe and encourages learning and reform." },
+    { id: "HE-72", title: "Angkor Wat Built", year: "c. 1113\\u20131150", era: "Khmer Empire", rarity: "Epic", summary: "Sprawling temple complex in Cambodia reflects Khmer hydraulic and stone mastery." },
+    { id: "HE-73", title: "Song Dynasty Gunpowder & Compass", year: "c. 1000\\u20131200s", era: "Imperial China", rarity: "Legendary", summary: "Advances in magnetic navigation, movable clay type, and gunpowder transform warfare and trade." },
+    { id: "HE-74", title: "Founding of Timbuktu Scholarship", year: "c. 1200s\\u20131400s", era: "West African Learning", rarity: "Rare", summary: "Libraries, mosques, and manuscript copyists make Timbuktu a major center of study." },
+    { id: "HE-75", title: "Tenochtitlan Founded", year: "1325", era: "Aztec Civilization", rarity: "Rare", summary: "Island city on Lake Texcoco grows with causeways, markets, and chinampa farming." },
+    { id: "HE-76", title: "Machu Picchu Constructed", year: "c. 1450", era: "Inca Empire", rarity: "Epic", summary: "High-altitude Inca stone citadel demonstrates dry-stone masonry and terracing." },
+    { id: "HE-77", title: "Zheng He's Treasure Voyages", year: "1405\\u20131433", era: "Ming Dynasty", rarity: "Legendary", summary: "Massive Ming fleets sail across the South China Sea and Indian Ocean." },
+    { id: "HE-78", title: "First Circumnavigation Voyage", year: "1519\\u20131522", era: "Age of Sail", rarity: "Epic", summary: "Magellan-Elcano expedition completes the first voyage around the globe." },
+    { id: "HE-79", title: "Galileo's Telescope Observations", year: "1609\\u20131610", era: "Scientific Revolution", rarity: "Rare", summary: "Observations of Jupiter's moons and lunar craters challenge old sky models." },
+    { id: "HE-80", title: "Tokugawa Shogunate Unifies Japan", year: "1603", era: "Edo Period", rarity: "Uncommon", summary: "Long period of internal peace, urban growth, and cultural arts begins in Japan." },
+    { id: "HE-81", title: "Founding of Jamestown", year: "1607", era: "Early Colonial Era", rarity: "Common", summary: "First permanent English settlement in North America is established in Virginia." },
+    { id: "HE-82", title: "Dutch East India Company (VOC)", year: "1602", era: "Early Global Trade", rarity: "Uncommon", summary: "Chartered trading company pioneers joint-stock financing and global spice routes." },
+    { id: "HE-83", title: "Meiji Constitution & Rail Boom", year: "1872\\u20131889", era: "Modernizing Japan", rarity: "Uncommon", summary: "Railways and constitutional institutions accelerate rapid national modernization." },
+    { id: "HE-84", title: "First Transcontinental Railroad", year: "1869", era: "19th-Century Transport", rarity: "Rare", summary: "Rail link spans North America, cutting travel time and shifting trade and migration." },
+    { id: "HE-85", title: "Marie Curie & Radioactivity", year: "1898", era: "Modern Science", rarity: "Legendary", summary: "Discovery of polonium and radium opens new frontiers in physics and medicine." },
+    { id: "HE-86", title: "Panama Canal Opens", year: "1914", era: "Maritime Engineering", rarity: "Uncommon", summary: "Locks and canal cut across Panama connect the Atlantic and Pacific oceans." },
+    { id: "HE-87", title: "Women's Suffrage Gains in US", year: "1920", era: "Civic Reform", rarity: "Uncommon", summary: "Ratification of the 19th Amendment expands voting rights for women in the United States." },
+    { id: "HE-88", title: "Television Broadcasting Spreads", year: "1927\\u20131950s", era: "Mass Media", rarity: "Common", summary: "Electronic television brings news, sports, and entertainment into living rooms." },
+    { id: "HE-89", title: "Discovery of X-Rays", year: "1895", era: "Medical Imaging", rarity: "Rare", summary: "Wilhelm R\\u00f6ntgen detects penetrating rays that transform medical diagnosis." },
+    { id: "HE-90", title: "Founding of the United Nations", year: "1945", era: "Global Diplomacy", rarity: "Uncommon", summary: "Member states form an international body aimed at peacekeeping and cooperation." },
+    { id: "HE-91", title: "Polio Vaccine Introduced", year: "1955", era: "Public Health", rarity: "Rare", summary: "Jonas Salk's inactivated vaccine begins turning the tide against paralytic polio." },
+    { id: "HE-92", title: "First Heart Transplant", year: "1967", era: "Surgical History", rarity: "Rare", summary: "Surgical team performs the first human-to-human heart transplant in Cape Town." },
+    { id: "HE-93", title: "Voyager Golden Record Launched", year: "1977", era: "Interstellar Space", rarity: "Mythic", summary: "Voyager probes carry sounds, music, and greetings from Earth into deep space." },
+    { id: "HE-94", title: "Chernobyl Nuclear Accident", year: "1986", era: "Late Cold War", rarity: "Uncommon", summary: "Reactor disaster prompts major nuclear safety and environmental reforms." },
+    { id: "HE-95", title: "Hubble Space Telescope Launch", year: "1990", era: "Space Astronomy", rarity: "Epic", summary: "Orbiting observatory captures crisp deep-space images free of Earth's atmosphere." },
+    { id: "HE-96", title: "Euro Banknotes Enter Circulation", year: "2002", era: "European Economy", rarity: "Common", summary: "Shared euro cash launches across participating European nations." },
+    { id: "HE-97", title: "First Smartphone Era Begins", year: "2007", era: "Mobile Computing", rarity: "Uncommon", summary: "Touchscreen mobile computers combine pocket internet, apps, and cameras." },
+    { id: "HE-98", title: "Higgs Boson Confirmed", year: "2012", era: "Particle Physics", rarity: "Mythic", summary: "CERN experiments confirm the particle tied to the mass-giving field." },
+    { id: "HE-99", title: "First Gravitational Waves Detected", year: "2015", era: "Astrophysics", rarity: "Mythic", summary: "LIGO observatories directly detect ripples in spacetime from colliding black holes." },
+    { id: "HE-100", title: "James Webb Space Telescope", year: "2021\\u20132022", era: "Infrared Astronomy", rarity: "Epic", summary: "Large infrared space telescope peers into early galaxies and exoplanet atmospheres." },
+    { id: "HE-101", title: "Antikythera Mechanism", year: "c. 150\u2013100 BCE", era: "Hellenistic Engineering", rarity: "Exotic", summary: "Geared bronze analog computer predicts eclipses and astronomical cycles." },
+    { id: "HE-102", title: "Library of Alexandria", year: "c. 3rd Century BCE", era: "Ptolemaic Egypt", rarity: "Exotic", summary: "Legendary center of ancient scrolls, mathematics, geography, and scholarship." },
+    { id: "HE-103", title: "Rosetta Stone Deciphered", year: "1822", era: "Egyptology Breakthrough", rarity: "Exotic", summary: "Trilingual decree unlocks the reading of ancient Egyptian hieroglyphs." },
+    { id: "HE-104", title: "First Transatlantic Cable", year: "1858\u20131866", era: "Telecommunications", rarity: "Exotic", summary: "Submarine telegraph wires link North America and Europe in minutes." },
+    { id: "HE-105", title: "Cosmic Microwave Background", year: "1964", era: "Cosmology", rarity: "Exotic", summary: "Faint relic radiation provides direct evidence of the early hot universe." },
+    { id: "HE-106", title: "CRISPR Gene Editing", year: "2012", era: "Biotechnology", rarity: "Exotic", summary: "Programmable molecular scissors enable targeted DNA editing." },
+    { id: "HE-107", title: "Quantum Supremacy Milestone", year: "2019", era: "Quantum Computing", rarity: "Exotic", summary: "Superconducting quantum processor performs a specialized benchmark calculation." },
+    { id: "HE-108", title: "Pale Blue Dot Photograph", year: "1990", era: "Deep Space", rarity: "Exotic", summary: "Voyager 1 looks back from 6 billion kilometers to capture Earth as a tiny speck." },
+    { id: "HE-109", title: "Invention of Zero & Place Value", year: "c. 5th\u20137th Century CE", era: "Classical Indian Math", rarity: "Exotic", summary: "Formalization of zero as a number transforms arithmetic and algebra worldwide." },
+    { id: "HE-110", title: "Chauvet Cave Paintings", year: "c. 30,000+ BCE", era: "Upper Paleolithic", rarity: "Exotic", summary: "Expressive charcoal and ochre animal murals reveal early human artistry." },
+    { id: "HE-111", title: "Dawn of Written Language", year: "c. 3400\u20133200 BCE", era: "Human Origins", rarity: "Divine", summary: "Humanity preserves memory, law, and story permanently across generations." },
+    { id: "HE-112", title: "Harnessing of Controlled Fire", year: "c. 1,000,000+ BCE", era: "Deep Prehistory", rarity: "Divine", summary: "Warmth, protection, and cooking reshape human evolution and community." },
+    { id: "HE-113", title: "First Footsteps on Another World", year: "July 20, 1969", era: "Cosmic Threshold", rarity: "Divine", summary: "Humanity crosses the gulf of space to walk upon the lunar surface." },
+    { id: "HE-114", title: "Global Eradication of Smallpox", year: "1980", era: "Triumph of Medicine", rarity: "Divine", summary: "Coordinated worldwide vaccination eliminates a devastating human disease." },
+    { id: "HE-115", title: "Euclidean Geometry & Proof", year: "c. 300 BCE", era: "Foundations of Proof", rarity: "Divine", summary: "Euclid's Elements establishes deductive mathematical proof for two millennia." },
+    { id: "HE-116", title: "Voyager 1 Enters Interstellar Space", year: "2012", era: "Beyond the Heliosphere", rarity: "Divine", summary: "First human-made spacecraft crosses the heliopause into interstellar space." }
+  ];
+
+  // State machine: 'SEALED' -> 'TEARING' -> 'DEALT'
+  let packState = "SEALED";
+  let selectedPackType = "STANDARD"; // 'STANDARD' or 'RARE'
+  let activeRoundPackType = "STANDARD";
+  let rarePackAlreadyOpened = false;
+  let roundId = 0;
+  let activeTimers = [];
+  let dealtCards = [];
+  let flippedSet = new Set();
+  let soundOn = true;
+  let musicOn = true;
+  let audioCtx = null;
+  let archive = loadArchive();
+  let tokenBalance = loadTokens();
+  let isResettingTrash = false;
+
+  // Elevator Bossa Nova Music Scheduler State
+  let musicLoopTimer = null;
+  let musicStep = 0;
+  let musicStarted = false;
+
+  // DOM refs
+  const tokenWalletBadge = document.getElementById("tokenWalletBadge");
+  const tokenBalanceText = document.getElementById("tokenBalanceText");
+  const packOpenerTabBtn = document.getElementById("packOpenerTabBtn");
+  const inventoryTabBtn = document.getElementById("inventoryTabBtn");
+  const inventoryCountPill = document.getElementById("inventoryCountPill");
+  const musicToggleBtn = document.getElementById("musicToggleBtn");
+  const musicStateLabel = document.getElementById("musicStateLabel");
+  const soundToggleBtn = document.getElementById("soundToggleBtn");
+
+  const selectStandardPackBtn = document.getElementById("selectStandardPackBtn");
+  const selectRarePackBtn = document.getElementById("selectRarePackBtn");
+  const raritiesGrid = document.getElementById("raritiesGrid");
+
+  const sealedPackStage = document.getElementById("sealedPackStage");
+  const boosterWrapper = document.getElementById("boosterWrapper");
+  const tearStrip = document.getElementById("tearStrip");
+  const tearStripText = document.getElementById("tearStripText");
+  const packBody = document.getElementById("packBody");
+  const packMedallion = document.getElementById("packMedallion");
+  const packKicker = document.getElementById("packKicker");
+  const packHeading = document.getElementById("packHeading");
+  const packDesc = document.getElementById("packDesc");
+  const packNoticeBanner = document.getElementById("packNoticeBanner");
+
+  const feltTableSection = document.getElementById("feltTableSection");
+  const feltTopRow = document.getElementById("feltTopRow");
+  const feltBottomRow = document.getElementById("feltBottomRow");
+  const tableStatusText = document.getElementById("tableStatusText");
+  const flipAllTableBtn = document.getElementById("flipAllTableBtn");
+  const nextPackTableBtn = document.getElementById("nextPackTableBtn");
+
+  const inventoryPanel = document.getElementById("inventoryPanel");
+  const invHeading = document.getElementById("invHeading");
+  const invSearchInput = document.getElementById("invSearchInput");
+  const invRaritySelect = document.getElementById("invRaritySelect");
+  const invList = document.getElementById("invList");
+  const resetArchiveBtn = document.getElementById("resetArchiveBtn");
+  const cardModal = document.getElementById("cardModal");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+
+  function scheduleTimer(fn, ms, expectedRound) {
+    const timerId = window.setTimeout(() => {
+      activeTimers = activeTimers.filter((id) => id !== timerId);
+      if (expectedRound === roundId) {
+        fn();
+      }
+    }, ms);
+    activeTimers.push(timerId);
+    return timerId;
+  }
+
+  function clearTimers() {
+    while (activeTimers.length > 0) {
+      window.clearTimeout(activeTimers.pop());
+    }
+  }
+
+  function loadArchive() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveArchive() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(archive));
+    } catch (_) {}
+  }
+
+  function loadTokens() {
+    try {
+      const raw = window.localStorage.getItem(TOKENS_STORAGE_KEY);
+      const val = Number(raw);
+      return Number.isFinite(val) && val >= 0 ? Math.floor(val) : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function saveTokens() {
+    try {
+      window.localStorage.setItem(TOKENS_STORAGE_KEY, String(tokenBalance));
+    } catch (_) {}
+  }
+
+  function updateTokenDisplay(animate = false) {
+    tokenBalanceText.textContent = tokenBalance.toLocaleString();
+    if (animate) {
+      tokenWalletBadge.classList.remove("pop");
+      void tokenWalletBadge.offsetWidth;
+      tokenWalletBadge.classList.add("pop");
+    }
+    updatePackAppearance();
+  }
+
+  function addTokens(amount) {
+    tokenBalance += amount;
+    saveTokens();
+    updateTokenDisplay(true);
+  }
+
+  function updateArchiveCount() {
+    const count = Object.keys(archive).length;
+    inventoryCountPill.textContent = `${count}/${EVENTS_DATA.length}`;
+    invHeading.textContent = `Collected Archive (${count}/${EVENTS_DATA.length})`;
+    resetArchiveBtn.disabled = count === 0 || isResettingTrash;
+  }
+
+  function renderRarityChips() {
+    const pool = selectedPackType === "RARE" ? RARE_PACK_POOL : STANDARD_RARITY_POOL;
+    const prefix = selectedPackType === "RARE" ? "Rare Pack Odds:" : "Standard Odds:";
+    raritiesGrid.innerHTML = `<span class="rarities-label">${prefix}</span>` + pool.map((item) => {
+      const reward = TOKEN_REWARDS[item.name] || 50;
+      return `<span class="rarity-chip chip-${item.name}">${item.label} • +${reward}◈</span>`;
+    }).join("");
+  }
+
+  function updatePackAppearance() {
+    packNoticeBanner.textContent = "";
+    if (selectedPackType === "RARE") {
+      selectStandardPackBtn.classList.remove("selected-standard");
+      selectRarePackBtn.classList.add("selected-rare");
+      boosterWrapper.classList.add("rare-mode");
+      packMedallion.textContent = "💠";
+      packKicker.textContent = "ChronoVault Rare Vault";
+      packHeading.textContent = "Rare Pack";
+      packDesc.textContent = "Common & Uncommon removed! Chance for Exotic (0.5%) & Divine (0.1%).";
+
+      if (rarePackAlreadyOpened) {
+        boosterWrapper.classList.add("locked");
+        tearStripText.textContent = "RARE PACK OPENED";
+        packNoticeBanner.textContent = "This Rare Pack is already opened — finish your current pack first.";
+      } else if (tokenBalance < RARE_PACK_COST) {
+        boosterWrapper.classList.add("locked");
+        tearStripText.textContent = `NEED ${RARE_PACK_COST} TOKENS`;
+        packNoticeBanner.textContent = `You have ${tokenBalance} tokens — open Standard Packs to earn ${RARE_PACK_COST - tokenBalance} more!`;
+      } else {
+        boosterWrapper.classList.remove("locked");
+        tearStripText.textContent = `OPEN (${RARE_PACK_COST} TOKENS)`;
+      }
+    } else {
+      selectRarePackBtn.classList.remove("selected-rare");
+      selectStandardPackBtn.classList.add("selected-standard");
+      boosterWrapper.classList.remove("rare-mode", "locked");
+      tearStripText.textContent = "TEAR HERE";
+      packMedallion.textContent = "🏛";
+      packKicker.textContent = "ChronoVault Standard Deck";
+      packHeading.textContent = "World Events";
+      packDesc.textContent = "Tear off the top seal to deal 5 historic event cards and earn tokens.";
+    }
+    renderRarityChips();
+  }
+
+  function renderArchiveList() {
+    const q = (invSearchInput.value || "").trim().toLowerCase();
+    const rFilter = invRaritySelect.value;
+    invList.innerHTML = "";
+
+    const items = Object.values(archive)
+      .filter((ev) => {
+        if (rFilter !== "ALL" && ev.rarity !== rFilter) return false;
+        if (!q) return true;
+        return (
+          ev.title.toLowerCase().includes(q) ||
+          ev.era.toLowerCase().includes(q) ||
+          ev.year.toLowerCase().includes(q) ||
+          ev.id.toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => a.id.localeCompare(b.id));
+
+    if (items.length === 0) {
+      const emptyMsg = Object.keys(archive).length === 0
+        ? "No cards collected yet. Tear open a pack and flip cards to save them."
+        : "No collected cards match your search or rarity filter.";
+      invList.innerHTML = `<div style="color:var(--text-muted);font-size:0.86rem;">${emptyMsg}</div>`;
+      return;
+    }
+
+    items.forEach((ev) => {
+      const row = document.createElement("div");
+      row.className = "inv-item";
+      row.innerHTML = `
+        <div>
+          <div class="inv-item-title">${ev.title}</div>
+          <div class="inv-item-sub">${ev.rarity} • ${ev.era} (${ev.year})</div>
+        </div>
+        <div class="inv-item-badge">x${ev.count}</div>
+      `;
+      row.addEventListener("click", () => openCardModal(ev));
+      invList.appendChild(row);
+    });
+  }
+
+  function recordCardToArchive(ev) {
+    if (archive[ev.id]) {
+      archive[ev.id].count += 1;
+    } else {
+      archive[ev.id] = { ...ev, count: 1 };
+    }
+    saveArchive();
+    updateArchiveCount();
+    renderArchiveList();
+  }
+
+  function ensureAudioContext() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function getSfxAudio() {
+    if (!soundOn) return null;
+    return ensureAudioContext();
+  }
+
+  function playTone(ctx, freq, startOffset, duration, type = "sine", gainPeak = 0.14) {
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainPeak, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  /* Gentle Calming Elevator Bossa-Nova Loop (Web Audio API) */
+  function playElevatorStep() {
+    if (!musicOn) return;
+    const ctx = ensureAudioContext();
+    if (!ctx || ctx.state !== "running") return;
+
+    // 16-step smooth lounge progression: Fmaj7 -> Em7 -> Dm7 -> G13
+    const chords = [
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [164.81, 196.00, 246.94, 293.66], // Em7
+      [146.83, 174.61, 220.00, 261.63], // Dm7
+      [196.00, 246.94, 293.66, 329.63]  // G13
+    ];
+    const melodyNotes = [
+      523.25, null, 440.00, 493.88,
+      440.00, null, 392.00, null,
+      349.23, null, 392.00, 440.00,
+      392.00, 329.63, 293.66, null
+    ];
+
+    const barIdx = Math.floor(musicStep / 4) % 4;
+    const beatInBar = musicStep % 4;
+    const chord = chords[barIdx];
+
+    // Soft electric-piano chord pad on beat 0 and syncopated beat 2
+    if (beatInBar === 0 || beatInBar === 2) {
+      const dur = beatInBar === 0 ? 0.85 : 0.72;
+      const vol = beatInBar === 0 ? 0.022 : 0.015;
+      chord.forEach((freq) => {
+        playTone(ctx, freq, 0, dur, "sine", vol);
+      });
+    }
+
+    // Soft warm bass note on beat 0 and fifth on beat 2
+    if (beatInBar === 0) {
+      playTone(ctx, chord[0] * 0.5, 0, 0.7, "triangle", 0.026);
+    } else if (beatInBar === 2) {
+      playTone(ctx, chord[2] * 0.5, 0, 0.55, "triangle", 0.02);
+    }
+
+    // Gentle vibraphone-like elevator melody
+    const mNote = melodyNotes[musicStep % melodyNotes.length];
+    if (mNote) {
+      playTone(ctx, mNote, 0.02, 0.45, "sine", 0.024);
+    }
+
+    musicStep = (musicStep + 1) % 16;
+  }
+
+  function startElevatorMusic() {
+    if (musicLoopTimer !== null) return;
+    musicStarted = true;
+    musicLoopTimer = window.setInterval(playElevatorStep, 430);
+  }
+
+  function stopElevatorMusic() {
+    if (musicLoopTimer !== null) {
+      window.clearInterval(musicLoopTimer);
+      musicLoopTimer = null;
+    }
+  }
+
+  function unlockAudioOnGesture() {
+    ensureAudioContext();
+    if (musicOn && !musicStarted) {
+      startElevatorMusic();
+      playElevatorStep();
+    }
+  }
+
+  window.addEventListener("pointerdown", unlockAudioOnGesture, { once: true });
+  window.addEventListener("keydown", unlockAudioOnGesture, { once: true });
+
+  function playRaritySound(rarity) {
+    const ctx = getSfxAudio();
+    if (!ctx) return;
+
+    switch (rarity) {
+      case "Common":
+        playTone(ctx, 261.63, 0, 0.12, "sine", 0.14);
+        break;
+      case "Uncommon":
+        playTone(ctx, 329.63, 0, 0.11, "triangle", 0.14);
+        playTone(ctx, 493.88, 0.07, 0.14, "triangle", 0.14);
+        break;
+      case "Rare":
+        playTone(ctx, 440.0, 0, 0.11, "sine", 0.14);
+        playTone(ctx, 554.37, 0.065, 0.11, "sine", 0.14);
+        playTone(ctx, 659.25, 0.13, 0.18, "triangle", 0.15);
+        break;
+      case "Epic":
+        playTone(ctx, 523.25, 0, 0.1, "triangle", 0.14);
+        playTone(ctx, 659.25, 0.055, 0.1, "triangle", 0.14);
+        playTone(ctx, 783.99, 0.11, 0.11, "sine", 0.15);
+        playTone(ctx, 1046.5, 0.165, 0.22, "sine", 0.15);
+        break;
+      case "Legendary":
+        playTone(ctx, 587.33, 0, 0.14, "sawtooth", 0.08);
+        playTone(ctx, 739.99, 0.06, 0.14, "triangle", 0.14);
+        playTone(ctx, 880.0, 0.12, 0.16, "sine", 0.15);
+        playTone(ctx, 1174.66, 0.18, 0.32, "sine", 0.16);
+        break;
+      case "Mythic":
+        playTone(ctx, 440.0, 0, 0.09, "sawtooth", 0.075);
+        playTone(ctx, 659.25, 0.055, 0.09, "triangle", 0.14);
+        playTone(ctx, 880.0, 0.11, 0.11, "sine", 0.15);
+        playTone(ctx, 1318.51, 0.165, 0.14, "sine", 0.16);
+        playTone(ctx, 1760.0, 0.22, 0.38, "sine", 0.15);
+        break;
+      case "Exotic":
+        // Electric blue synth sweep + shimmering harmonic arpeggio
+        playTone(ctx, 329.63, 0, 0.12, "sawtooth", 0.09);
+        playTone(ctx, 493.88, 0.05, 0.12, "triangle", 0.15);
+        playTone(ctx, 659.25, 0.1, 0.14, "sine", 0.16);
+        playTone(ctx, 987.77, 0.15, 0.18, "triangle", 0.16);
+        playTone(ctx, 1318.51, 0.21, 0.28, "sine", 0.17);
+        playTone(ctx, 1975.53, 0.27, 0.42, "sine", 0.15);
+        break;
+      case "Divine":
+        // Radiant celestial harp & choir-like harmonic cascade
+        [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093.0].forEach((f, i) => {
+          playTone(ctx, f, i * 0.055, 0.45, i % 2 === 0 ? "sine" : "triangle", 0.15);
+        });
+        break;
+      default:
+        playTone(ctx, 330, 0, 0.1, "sine", 0.12);
+        break;
+    }
+  }
+
+  function playPaperTone(kind) {
+    const ctx = getSfxAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const dur = kind === "tear" ? 0.2 : 0.16;
+    const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.8);
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(kind === "tear" ? 1400 : 640, now);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(kind === "tear" ? 0.2 : 0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(now);
+    src.stop(now + dur);
+  }
+
+  function sendCardsToTrashBin() {
+    if (isResettingTrash || Object.keys(archive).length === 0) return;
+
+    const rows = Array.from(invList.querySelectorAll(".inv-item"));
+    if (rows.length === 0) {
+      archive = {};
+      saveArchive();
+      updateArchiveCount();
+      renderArchiveList();
+      return;
+    }
+
+    isResettingTrash = true;
+    resetArchiveBtn.disabled = true;
+    resetArchiveBtn.classList.add("lid-open");
+    playPaperTone("trash");
+
+    const binRect = resetArchiveBtn.getBoundingClientRect();
+    const binCenterX = binRect.left + binRect.width * 0.35;
+    const binCenterY = binRect.top + binRect.height * 0.52;
+
+    const animateLimit = Math.min(rows.length, 18);
+    const flyingClones = [];
+
+    rows.slice(0, animateLimit).forEach((row, idx) => {
+      const rect = row.getBoundingClientRect();
+      const clone = row.cloneNode(true);
+      clone.classList.add("trash-flying-card");
+      clone.style.left = `${rect.left}px`;
+      clone.style.top = `${rect.top}px`;
+      clone.style.width = `${rect.width}px`;
+      clone.style.height = `${rect.height}px`;
+      document.body.appendChild(clone);
+      flyingClones.push(clone);
+
+      row.style.opacity = "0";
+      row.style.transition = "opacity 0.14s ease";
+
+      const targetDx = binCenterX - (rect.left + rect.width * 0.5);
+      const targetDy = binCenterY - (rect.top + rect.height * 0.5);
+      const spinDeg = (idx % 2 === 0 ? -1 : 1) * (16 + (idx % 4) * 5);
+      const stagger = idx * 24;
+
+      window.setTimeout(() => {
+        clone.style.transform = `translate3d(${targetDx}px, ${targetDy}px, 0) scale(0.08) rotate(${spinDeg}deg)`;
+        clone.style.opacity = "0";
+      }, 25 + stagger);
+    });
+
+    rows.slice(animateLimit).forEach((row) => {
+      row.style.transition = "opacity 0.24s ease, transform 0.24s ease";
+      row.style.opacity = "0";
+      row.style.transform = "scale(0.92)";
+    });
+
+    const totalMs = 540 + animateLimit * 24;
+
+    window.setTimeout(() => {
+      flyingClones.forEach((node) => node.remove());
+      resetArchiveBtn.classList.remove("lid-open");
+      resetArchiveBtn.classList.add("bin-gulp");
+
+      archive = {};
+      saveArchive();
+      isResettingTrash = false;
+      updateArchiveCount();
+      renderArchiveList();
+
+      window.setTimeout(() => {
+        resetArchiveBtn.classList.remove("bin-gulp");
+      }, 350);
+    }, totalMs);
+  }
+
+  function pickRarity(packType) {
+    const pool = packType === "RARE" ? RARE_PACK_POOL : STANDARD_RARITY_POOL;
+    const total = pool.reduce((sum, item) => sum + item.weight, 0);
+    let r = Math.random() * total;
+    for (const item of pool) {
+      r -= item.weight;
+      if (r <= 0) return item.name;
+    }
+    return packType === "RARE" ? "Rare" : "Common";
+  }
+
+  function drawCard(packType) {
+    const rarity = pickRarity(packType);
+    const candidates = EVENTS_DATA.filter((e) => e.rarity === rarity);
+    const pool = candidates.length > 0 ? candidates : EVENTS_DATA;
+    return { ...pool[Math.floor(Math.random() * pool.length)] };
+  }
+
+  function openCardModal(ev) {
+    const reward = TOKEN_REWARDS[ev.rarity] || 50;
+    document.getElementById("modalCardMeta").textContent = `${ev.id} • ${ev.rarity} (+${reward} Tokens) • ${ev.era} (${ev.year})`;
+    document.getElementById("modalCardTitle").textContent = ev.title;
+    document.getElementById("modalCardBody").textContent = ev.summary;
+    cardModal.classList.add("open");
+    document.getElementById("modalCardBox").scrollTop = 0;
+  }
+
+  function closeCardModal() {
+    cardModal.classList.remove("open");
+  }
+
+  function updateTableStatus() {
+    tableStatusText.textContent = `${flippedSet.size} / ${dealtCards.length} flipped — tap cards to earn tokens`;
+    flipAllTableBtn.disabled = dealtCards.length === 0 || flippedSet.size >= dealtCards.length;
+  }
+
+  function spawnScreenFlash(gradientCss) {
+    const flash = document.createElement("div");
+    flash.className = "rarity-flash-overlay";
+    flash.style.background = gradientCss;
+    document.body.appendChild(flash);
+    window.setTimeout(() => flash.remove(), 780);
+  }
+
+  function spawnSparkBurst(frontEl, palette, count, minDist, extraDist) {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count;
+      const dist = minDist + (i % 3) * extraDist;
+      const dx = `${Math.round(Math.cos(angle) * dist)}px`;
+      const dy = `${Math.round(Math.sin(angle) * dist) - 10}px`;
+      const spark = document.createElement("span");
+      spark.className = "mythic-spark";
+      spark.style.background = palette[i % palette.length];
+      spark.style.boxShadow = `0 0 10px ${palette[i % palette.length]}`;
+      spark.style.setProperty("--dx", dx);
+      spark.style.setProperty("--dy", dy);
+      frontEl.appendChild(spark);
+      window.setTimeout(() => spark.remove(), 980);
+    }
+  }
+
+  function triggerRarityRevealAnimation(rarity, frontEl) {
+    if (!frontEl) return;
+
+    if (rarity === "Legendary") {
+      frontEl.classList.remove("anim-legendary");
+      void frontEl.offsetWidth;
+      frontEl.classList.add("anim-legendary");
+      window.setTimeout(() => frontEl.classList.remove("anim-legendary"), 980);
+    } else if (rarity === "Mythic") {
+      frontEl.classList.remove("anim-mythic");
+      void frontEl.offsetWidth;
+      frontEl.classList.add("anim-mythic");
+      spawnSparkBurst(frontEl, ["#fb7185", "#fbbf24", "#c084fc", "#ffffff"], 12, 54, 16);
+      window.setTimeout(() => frontEl.classList.remove("anim-mythic"), 1220);
+    } else if (rarity === "Exotic") {
+      frontEl.classList.remove("anim-exotic");
+      void frontEl.offsetWidth;
+      frontEl.classList.add("anim-exotic");
+      spawnScreenFlash("radial-gradient(circle, rgba(0, 212, 255, 0.36) 0%, rgba(0, 110, 255, 0.12) 60%, transparent 100%)");
+      spawnSparkBurst(frontEl, ["#00d4ff", "#38e8ff", "#bae6fd", "#ffffff"], 18, 62, 18);
+      window.setTimeout(() => frontEl.classList.remove("anim-exotic"), 1350);
+    } else if (rarity === "Divine") {
+      frontEl.classList.remove("anim-divine");
+      void frontEl.offsetWidth;
+      frontEl.classList.add("anim-divine");
+      spawnScreenFlash("radial-gradient(circle, rgba(255, 110, 199, 0.45) 0%, rgba(255, 190, 235, 0.18) 58%, transparent 100%)");
+      spawnSparkBurst(frontEl, ["#ff6ec7", "#ff9de2", "#ffffff", "#ffd369"], 24, 68, 22);
+      window.setTimeout(() => frontEl.classList.remove("anim-divine"), 1550);
+    }
+  }
+
+  function spawnTokenToast(slotEl, amount) {
+    if (!slotEl) return;
+    const toast = document.createElement("div");
+    toast.className = "floating-token-toast";
+    toast.textContent = `+${amount} Tokens`;
+    slotEl.appendChild(toast);
+    window.setTimeout(() => toast.remove(), 1100);
+  }
+
+  function flipCardAt(idx, innerEl, flipToFront) {
+    if (idx < 0 || idx >= dealtCards.length) return;
+    if (flipToFront && !flippedSet.has(idx)) {
+      flippedSet.add(idx);
+      innerEl.classList.add("flipped");
+      const card = dealtCards[idx];
+      const reward = TOKEN_REWARDS[card.rarity] || 50;
+      const frontEl = innerEl.querySelector(".dealt-front");
+
+      triggerRarityRevealAnimation(card.rarity, frontEl);
+      playRaritySound(card.rarity);
+      recordCardToArchive(card);
+      addTokens(reward);
+      spawnTokenToast(innerEl.parentElement, reward);
+      updateTableStatus();
+    }
+  }
+
+  function buildCardSlot(ev, idx) {
+    const slot = document.createElement("div");
+    slot.className = "dealt-card-slot";
+
+    const inner = document.createElement("div");
+    inner.className = "dealt-card-inner";
+    inner.dataset.idx = String(idx);
+
+    const back = document.createElement("div");
+    back.className = activeRoundPackType === "RARE" ? "dealt-face dealt-back rare-back" : "dealt-face dealt-back";
+    back.innerHTML = `
+      <div class="dealt-back-mark">${activeRoundPackType === "RARE" ? "💠" : "🏛"}</div>
+      <div class="dealt-back-text">Card ${idx + 1}</div>
+    `;
+
+    const reward = TOKEN_REWARDS[ev.rarity] || 50;
+    const front = document.createElement("div");
+    front.className = `dealt-face dealt-front rarity-${ev.rarity}`;
+    front.innerHTML = `
+      <div>
+        <div class="dealt-front-top">
+          <span class="dealt-rarity-tag">${ev.rarity}</span>
+          <span class="dealt-token-pill">+${reward}◈</span>
+        </div>
+        <div class="dealt-title">${ev.title}</div>
+        <div class="dealt-year">${ev.year} • ${ev.era}</div>
+      </div>
+      <div class="dealt-summary">${ev.summary}</div>
+      <button type="button" class="dealt-info-btn">Info</button>
+    `;
+
+    const infoBtn = front.querySelector(".dealt-info-btn");
+    infoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openCardModal(ev);
+    });
+
+    inner.appendChild(back);
+    inner.appendChild(front);
+
+    inner.addEventListener("click", () => {
+      if (packState !== "DEALT") return;
+      if (!flippedSet.has(idx)) {
+        flipCardAt(idx, inner, true);
+      }
+    });
+
+    slot.appendChild(inner);
+    return slot;
+  }
+
+  function renderTableCards(cards) {
+    feltTopRow.innerHTML = "";
+    feltBottomRow.innerHTML = "";
+    flippedSet.clear();
+
+    cards.forEach((ev, idx) => {
+      const slot = buildCardSlot(ev, idx);
+      if (idx < 3) {
+        feltTopRow.appendChild(slot);
+      } else {
+        feltBottomRow.appendChild(slot);
+      }
+    });
+
+    updateTableStatus();
+  }
+
+  function showPackOpenerView() {
+    inventoryPanel.classList.remove("active");
+    inventoryTabBtn.classList.remove("active");
+    packOpenerTabBtn.classList.remove("inactive");
+    packOpenerTabBtn.classList.add("pack-opener-btn");
+
+    if (packState === "DEALT") {
+      sealedPackStage.style.display = "none";
+      feltTableSection.classList.add("active");
+    } else {
+      packState = "SEALED";
+      tearStrip.classList.remove("ripping");
+      packBody.classList.remove("ripping");
+      feltTableSection.classList.remove("active");
+      sealedPackStage.style.display = "flex";
+      updatePackAppearance();
+    }
+  }
+
+  function showInventoryView() {
+    sealedPackStage.style.display = "none";
+    feltTableSection.classList.remove("active");
+    inventoryPanel.classList.add("active");
+    inventoryTabBtn.classList.add("active");
+    packOpenerTabBtn.classList.remove("pack-opener-btn");
+    packOpenerTabBtn.classList.add("inactive");
+  }
+
+  function completePackTear(expectedRound) {
+    if (expectedRound !== roundId) return;
+    packState = "DEALT";
+    dealtCards = Array.from({ length: 5 }, () => drawCard(activeRoundPackType));
+    sealedPackStage.style.display = "none";
+    feltTableSection.classList.add("active");
+    renderTableCards(dealtCards);
+  }
+
+  function triggerTearPack() {
+    if (packState !== "SEALED") {
+      packNoticeBanner.textContent = "Finish or clear your current pack before opening another!";
+      return;
+    }
+
+    if (selectedPackType === "RARE") {
+      if (rarePackAlreadyOpened) {
+        packNoticeBanner.textContent = "You already opened a Rare Pack! Flip your cards and click Next Pack to open another.";
+        playPaperTone("trash");
+        return;
+      }
+      if (tokenBalance < RARE_PACK_COST) {
+        packNoticeBanner.textContent = `Not enough tokens! You need ${RARE_PACK_COST} tokens (you have ${tokenBalance}).`;
+        playPaperTone("trash");
+        return;
+      }
+      tokenBalance -= RARE_PACK_COST;
+      saveTokens();
+      rarePackAlreadyOpened = true;
+      updateTokenDisplay(true);
+    }
+
+    activeRoundPackType = selectedPackType;
+    packState = "TEARING";
+    const thisRound = roundId;
+    clearTimers();
+
+    playPaperTone("tear");
+    tearStrip.classList.add("ripping");
+    packBody.classList.add("ripping");
+
+    scheduleTimer(() => {
+      completePackTear(thisRound);
+    }, 280, thisRound);
+  }
+
+  function resetToNextPack() {
+    clearTimers();
+    roundId += 1;
+    packState = "SEALED";
+    rarePackAlreadyOpened = false;
+    dealtCards = [];
+    flippedSet.clear();
+
+    feltTopRow.innerHTML = "";
+    feltBottomRow.innerHTML = "";
+    feltTableSection.classList.remove("active");
+
+    tearStrip.classList.remove("ripping");
+    packBody.classList.remove("ripping");
+    showPackOpenerView();
+  }
+
+  // Pack Type Selection Handlers
+  selectStandardPackBtn.addEventListener("click", () => {
+    selectedPackType = "STANDARD";
+    if (packState === "DEALT") {
+      resetToNextPack();
+    } else {
+      updatePackAppearance();
+    }
+  });
+
+  selectRarePackBtn.addEventListener("click", () => {
+    selectedPackType = "RARE";
+    if (packState === "DEALT") {
+      resetToNextPack();
+    } else {
+      updatePackAppearance();
+    }
+  });
+
+  // Slide / Tap / Click handlers for Tear Strip & Pack
+  let pointerActive = false;
+  let startX = 0;
+  let startY = 0;
+
+  tearStrip.addEventListener("pointerdown", (e) => {
+    if (packState !== "SEALED") return;
+    pointerActive = true;
+    startX = e.clientX;
+    startY = e.clientY;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!pointerActive || packState !== "SEALED") return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) >= 24) {
+      pointerActive = false;
+      triggerTearPack();
+    }
+  });
+
+  window.addEventListener("pointerup", () => {
+    pointerActive = false;
+  });
+
+  tearStrip.addEventListener("click", () => {
+    if (packState === "SEALED") triggerTearPack();
+  });
+
+  packBody.addEventListener("click", () => {
+    if (packState === "SEALED") triggerTearPack();
+  });
+
+  [tearStrip, packBody].forEach((el) => {
+    el.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && packState === "SEALED") {
+        e.preventDefault();
+        triggerTearPack();
+      }
+    });
+  });
+
+  flipAllTableBtn.addEventListener("click", () => {
+    if (packState !== "DEALT") return;
+    feltTableSection.querySelectorAll(".dealt-card-inner").forEach((inner) => {
+      const idx = Number(inner.dataset.idx);
+      if (!Number.isNaN(idx) && !flippedSet.has(idx)) {
+        flipCardAt(idx, inner, true);
+      }
+    });
+  });
+
+  nextPackTableBtn.addEventListener("click", resetToNextPack);
+
+  packOpenerTabBtn.addEventListener("click", showPackOpenerView);
+  inventoryTabBtn.addEventListener("click", showInventoryView);
+
+  musicToggleBtn.addEventListener("click", () => {
+    musicOn = !musicOn;
+    musicStateLabel.textContent = musicOn ? "On" : "Off";
+    musicToggleBtn.classList.toggle("off", !musicOn);
+    if (musicOn) {
+      ensureAudioContext();
+      startElevatorMusic();
+      playElevatorStep();
+    } else {
+      stopElevatorMusic();
+    }
+  });
+
+  soundToggleBtn.addEventListener("click", () => {
+    soundOn = !soundOn;
+    soundToggleBtn.textContent = soundOn ? "🔊" : "🔇";
+    soundToggleBtn.classList.toggle("off", !soundOn);
+    if (soundOn) getSfxAudio();
+  });
+
+  resetArchiveBtn.addEventListener("click", sendCardsToTrashBin);
+
+  invSearchInput.addEventListener("input", renderArchiveList);
+  invRaritySelect.addEventListener("change", renderArchiveList);
+
+  closeModalBtn.addEventListener("click", closeCardModal);
+  cardModal.addEventListener("click", (e) => {
+    if (e.target === cardModal) closeCardModal();
+  });
+
+  // Boot
+  updateTokenDisplay(false);
+  updateArchiveCount();
+  renderArchiveList();
+})();
+</script>
+</body>
+</html>
